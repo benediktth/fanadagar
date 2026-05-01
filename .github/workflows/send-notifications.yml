@@ -1,0 +1,20 @@
+name: Send Flag Day Notifications
+
+on:
+  schedule:
+    # Run every hour at minute 0
+    - cron: '0 * * * *'
+  workflow_dispatch: # Allow manual trigger for testing
+
+jobs:
+  send-notifications:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send notifications
+        run: |
+          curl -f -X GET "${{ secrets.VERCEL_URL }}/api/cron/send-notifications" \
+            || echo "Notification check completed with status code: $?"
+
+      - name: Log timestamp
+        run: echo "Cron job ran at $(date -u)"
