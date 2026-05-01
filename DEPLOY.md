@@ -5,7 +5,7 @@
 1. **Neon Postgres Account** - https://neon.tech (free tier)
 2. **Resend Account** - https://resend.com (free tier: 3000 emails/month)
 3. **Vercel Account** - https://vercel.com (free tier)
-4. **GitLab Account** - Repository already pushed to https://gitlab.com/benediktth/fanadagar
+4. **GitHub Account** - Repository at https://github.com/benediktth/fanadagar
 
 ## Step 1: Create Neon Postgres Database
 
@@ -53,10 +53,10 @@ Seeding 2026 flag days...
 
 ## Step 5: Deploy to Vercel
 
-### Option A: Via Vercel Dashboard (Recommended)
+### Via Vercel Dashboard
 
 1. Go to https://vercel.com/new
-2. Import your GitLab repository: `https://gitlab.com/benediktth/fanadagar`
+2. Import your GitHub repository: `https://github.com/benediktth/fanadagar`
 3. Configure environment variables:
 
    **Required:**
@@ -72,22 +72,34 @@ Seeding 2026 flag days...
 
 4. Click "Deploy"
 
-### Option B: Via Vercel CLI
+## Step 6: Configure GitHub Actions (Cron Job)
 
-```bash
-npm i -g vercel
-vercel login
-vercel
-# Follow prompts and add environment variables when asked
+**Why GitHub Actions?** Vercel's free tier only allows daily cron jobs. We need hourly checks for our 3 notification windows (19:00, sunrise, sunset). GitHub Actions provides 2000 free minutes/month.
+
+The cron job is already configured in `.github/workflows/send-notifications.yml` and will run automatically once you add the secret.
+
+### Add GitHub Secret
+
+1. Go to your GitHub repo: **https://github.com/benediktth/fanadagar**
+2. Click **Settings** → **Secrets and variables** → **Actions**
+3. Click **"New repository secret"**
+4. Add:
+   - **Name:** `VERCEL_URL`
+   - **Value:** `https://your-project-name.vercel.app` (your Vercel deployment URL)
+5. Click **"Add secret"**
+
+### Test the Cron Job
+
+1. Go to **Actions** tab in your GitHub repo
+2. Click **"Send Flag Day Notifications"** workflow
+3. Click **"Run workflow"** dropdown → **"Run workflow"** button
+4. Wait ~10 seconds, refresh, and check the run logs
+
+You should see:
 ```
-
-## Step 6: Configure Vercel Cron
-
-Vercel will automatically detect `vercel.json` and set up the cron job:
-- Path: `/api/cron/send-notifications`
-- Schedule: Every hour (`0 * * * *`)
-
-You can view cron job logs in Vercel Dashboard → Project → Cron.
+Notification check completed
+Cron job ran at [timestamp]
+```
 
 ## Step 7: Generate PWA Icons (Optional but Recommended)
 
@@ -151,9 +163,9 @@ For production use with `noreply@fanadagar.is`:
 - **Cause:** VAPID keys not set or service worker not registering
 - **Fix:** Check browser console for errors, verify NEXT_PUBLIC_VAPID_KEY is set
 
-### Issue: "Cron job not running"
-- **Cause:** vercel.json not detected or wrong path
-- **Fix:** Verify vercel.json exists in root, check Vercel Dashboard → Cron
+### Issue: "GitHub Actions cron not running"
+- **Cause:** VERCEL_URL secret not set or workflow syntax error
+- **Fix:** Check GitHub repo Settings → Secrets, verify workflow file syntax
 
 ### Issue: "No notifications sent even though cron runs"
 - **Cause:** UTC times may not match current time ±15 min window
@@ -163,13 +175,14 @@ For production use with `noreply@fanadagar.is`:
 
 - **Vercel Logs:** Vercel Dashboard → Project → Functions
 - **Failed Notifications:** Query `failed_notifications` table in Neon
-- **Cron Job Status:** Vercel Dashboard → Project → Cron
+- **Cron Job Status:** GitHub repo → Actions tab
 
 ## Post-Deployment Checklist
 
 - [ ] Database seeded with 2026 flag days
 - [ ] Email domain verified in Resend
 - [ ] PWA icons added (icon-192.png, icon-512.png)
+- [ ] GitHub Actions secret (VERCEL_URL) configured
 - [ ] Test email subscription flow end-to-end
 - [ ] Test PWA subscription flow end-to-end
 - [ ] Verify cron job runs every hour
@@ -178,9 +191,12 @@ For production use with `noreply@fanadagar.is`:
 
 ## Costs (Free Tier Limits)
 
-- **Vercel:** 100 GB-hours function execution/month (sufficient for hourly 50ms cron jobs)
+- **Vercel:** 100 GB-hours function execution/month (sufficient)
 - **Neon Postgres:** 500MB storage (sufficient for ~10,000 subscriptions)
 - **Resend:** 3000 emails/month, 100/day (= ~100 users with 3 notifications each)
+- **GitHub Actions:** 2000 minutes/month (sufficient for hourly cron = ~1 min/month)
+
+**All free tiers are sufficient for initial launch!**
 
 **Upgrade triggers:**
 - \>3000 emails/month → Upgrade Resend ($20/month for 50k emails)
@@ -207,4 +223,10 @@ VAPID_SUBJECT=mailto:noreply@fanadagar.is
 # Public (exposed to browser)
 NEXT_PUBLIC_VAPID_KEY=BGiy-QSaIMiZpfmMOQGAJ5wYAhVRiGGwUy60J6AW6b9zBa-ahXvXZa82upN2z18S7vzH5VLjTV5nGX3sOSgdRqg
 NEXT_PUBLIC_BASE_URL=https://your-project-name.vercel.app
+```
+
+**GitHub Actions Secret:**
+```bash
+# Add to GitHub repo Settings → Secrets and variables → Actions
+VERCEL_URL=https://your-project-name.vercel.app
 ```
