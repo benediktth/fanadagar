@@ -1,0 +1,6 @@
+{"ts":"2026-05-01T12:43:57.711Z","cmd":"goto","args":"file:///tmp/gstack-sketch-1735733400.html","origin":"file:///tmp/gstack-sketch-1735733400.html","durationMs":20,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-05-01T12:43:57.888Z","cmd":"screenshot","args":"/tmp/gstack-sketch.png","origin":"file:///tmp/gstack-sketch-1735733400.html","durationMs":85,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-05-01T12:50:58.008Z","cmd":"goto","args":"file:///tmp/gstack-sketch-1735733500.html","origin":"file:///tmp/gstack-sketch-1735733500.html","durationMs":9,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-05-01T12:50:58.184Z","cmd":"screenshot","args":"/tmp/gstack-sketch-v2.png","origin":"file:///tmp/gstack-sketch-1735733500.html","durationMs":69,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-05-01T12:52:51.540Z","cmd":"goto","args":"file:///tmp/gstack-sketch-1735733600.html","origin":"file:///tmp/gstack-sketch-1735733600.html","durationMs":3,"status":"ok","hasCookies":false,"mode":"launched"}
+{"ts":"2026-05-01T12:52:51.664Z","cmd":"screenshot","args":"/tmp/gstack-sketch-v3.png","origin":"file:///tmp/gstack-sketch-1735733600.html","durationMs":52,"status":"ok","hasCookies":false,"mode":"launched"}
